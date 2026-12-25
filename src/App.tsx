@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react'
+import { celebrate } from './confetti'
 import { useTasks } from './tasks'
 
 export default function App() {
@@ -11,6 +12,7 @@ export default function App() {
     const trimmed = title.trim()
     if (!trimmed) return
     addTask(trimmed)
+    celebrate()
     setTitle('')
   }
 
